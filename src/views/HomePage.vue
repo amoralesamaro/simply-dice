@@ -30,6 +30,7 @@ import {
 } from '@ionic/vue';
 import { settingsOutline } from 'ionicons/icons';
 import { ref, computed } from 'vue';
+import { useRoll } from '@/composables/useRoll';
 import ThreeDice from '@/components/ThreeDice.vue';
 import SettingsModal from '@/components/SettingsModal.vue';
 import { logRollDice, logOpenSettings } from '@/services/analytics';
@@ -37,7 +38,9 @@ import { logRollDice, logOpenSettings } from '@/services/analytics';
 const diceComponent = ref<InstanceType<typeof ThreeDice> | null>(null);
 
 const isSettingsOpen = ref(false);
-const isRolling = ref(false);
+const { isRolling, tryRoll, finishRoll } = useRoll(
+    () => diceComponent.value?.roll() ?? false
+);
 const soundEnabled = ref(true);
 const hapticEnabled = ref(true);
 
@@ -67,16 +70,10 @@ const playRollSound = () => {
 };
 
 const handleRoll = () => {
-    if (!isSettingsOpen.value && !isRolling.value) {
-        // Only play if the dice component actually starts a roll
-        // We cast to any because TS might not infer the return type change immediately without full reload
-        if ((diceComponent.value as any)?.roll()) {
-            isRolling.value = true;
-            playRollSound();
-            triggerHaptic(ImpactStyle.Light);
-            logRollDice();
-        }
-    }
+    if (isSettingsOpen.value || !tryRoll()) return;
+    playRollSound();
+    triggerHaptic(ImpactStyle.Light);
+    logRollDice();
 };
 
 const openSettings = () => {
@@ -85,7 +82,7 @@ const openSettings = () => {
 };
 
 const onRollComplete = () => {
-    isRolling.value = false;
+    finishRoll();
     triggerHaptic(ImpactStyle.Medium);
 
     if (!currentAudio || currentAudio.paused) return;

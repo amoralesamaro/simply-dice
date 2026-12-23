@@ -2,13 +2,12 @@
 layout: simple
 ---
 
-A clean 3D dice roller with realistic motion. Ready anytime.
+Tap or shake your iPhone to roll two animated 3D dice.
 
 **Highlights**
-- Satisfyingly real physics (natural motion)
 - Tap anywhere to roll
-- Optional shake-to-roll
-- Sound + haptics controls
-- Zero ads. Just dice.
+- Turn on shake-to-roll in Settings
+- Adjust sound and haptics
+- No ads
 
 [![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/us/app/simply-dice-roll-anywhere/id6759136034)

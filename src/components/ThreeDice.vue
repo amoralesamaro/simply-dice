@@ -174,7 +174,7 @@ const animate = () => {
 };
 
 const roll = (): boolean => {
-    if (isRolling.value) return false;
+    if (dice.length !== 2 || isRolling.value) return false;
     isRolling.value = true;
 
     dice.forEach((die, index) => {
